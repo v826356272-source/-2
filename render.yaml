@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: golden-ace-casino
+    runtime: node
+    plan: starter
+    buildCommand: echo "no build"
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: casino-data
+      mountPath: /data
+      sizeGB: 1
